@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027년 이직일 기준 실업급여 하한액 계산기 — 68,480원?</title>
+<meta name="description" content="이직일이 2026년 12월 31일 이전인지 2027년 1월 1일 이후인지에 따라 구직급여 하한액이 66,048원과 68,480원으로 갈립니다. 이직일만 넣으면 바로 확인.">
+<link rel="canonical" href="https://pageon-kr.github.io/unemployment2027/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="2027 실업급여 하한액 계산기" />
+<meta property="og:title" content="2027년 이직일 기준 실업급여 하한액 계산기 — 68,480원?" />
+<meta property="og:description" content="이직일이 2026년 12월 31일 이전인지 2027년 1월 1일 이후인지에 따라 구직급여 하한액이 66,048원과 68,480원으로 갈립니다. 이직일만 넣으면 바로 확인." />
+<meta property="og:url" content="https://pageon-kr.github.io/unemployment2027/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#14181f;--sub:#5b6472;--line:#dfe3ea;--accent:#1a56db;--accent-ink:#fff;--warn-bg:#fff4e5;--warn-ink:#7a4a00;--ok-bg:#e8f3ff;--ok-ink:#0b3a82}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--card:#1a1f28;--ink:#eef1f6;--sub:#9aa5b5;--line:#2c3441;--accent:#5b8def;--accent-ink:#0b1220;--warn-bg:#3a2c12;--warn-ink:#ffd48a;--ok-bg:#14283f;--ok-ink:#bdd8ff}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.55rem;line-height:1.3;margin:8px 0 6px;letter-spacing:-.01em}
+h2{font-size:1.12rem;margin:28px 0 8px}
+p{margin:6px 0}
+.lede{color:var(--sub);font-size:.95rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-weight:700;font-size:.95rem;margin:0 0 6px}
+input[type=date],select{width:100%;font:inherit;font-size:1.05rem;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.85rem;color:var(--sub);margin-top:6px}
+.quick{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.quick button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:.95rem;padding:8px 10px;cursor:pointer}
+.quick button:active{transform:scale(.99)}
+.result{display:none}
+.result.on{display:block}
+.badge{display:inline-block;font-size:.85rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--ok-bg);color:var(--ok-ink)}
+.big{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px}
+.formula{color:var(--sub);font-size:.92rem}
+.note{border-radius:10px;padding:10px 12px;font-size:.92rem;margin-top:10px;background:var(--warn-bg);color:var(--warn-ink)}
+.note.calm{background:var(--ok-bg);color:var(--ok-ink)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;color:var(--sub);font-size:.82rem}
+tr.now td{font-weight:800}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+details p{color:var(--sub);font-size:.93rem}
+.src{font-size:.8rem;color:var(--sub);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.src a{color:inherit}
+footer{font-size:.8rem;color:var(--sub);margin-top:14px}
+@media(max-width:360px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>2027년 이직일 기준<br>실업급여 하한액 계산기</h1>
+  <p class="lede">이직일이 <b>2026년 12월 31일 이전</b>인지 <b>2027년 1월 1일 이후</b>인지에 따라 하루 구직급여 하한액이 <b>66,048원</b>과 <b>68,480원</b>으로 갈립니다. 이직일만 넣어 확인하세요.</p>
+
+  <section class="card" aria-label="입력">
+    <label for="leave">이직일 (마지막으로 일한 날)</label>
+    <input type="date" id="leave" inputmode="numeric">
+    <div class="quick">
+      <button type="button" data-leave="2026-12-31">2026-12-31 이직</button>
+      <button type="button" data-leave="2027-01-02">2027-01-02 이직</button>
+    </div>
+    <div style="margin-top:12px">
+      <label for="hours">1일 소정근로시간 (계약서 기준)</label>
+      <select id="hours">
+        <option value="8" selected>8시간 (주 40시간 등 통상)</option>
+        <option value="7">7시간</option>
+        <option value="6">6시간</option>
+        <option value="5">5시간</option>
+        <option value="4">4시간</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <span class="badge" id="badge">2027년 기준</span>
+    <div class="big" id="lower">68,480원</div>
+    <p class="formula" id="formula">최저임금 10,700원 × 8시간 × 80% = 1일 하한액</p>
+    <p class="formula" id="month">30일 단순 환산 2,054,400원 (월 보장액 아님)</p>
+    <div class="note" id="upperNote"></div>
+    <div class="note calm" id="whyNote"></div>
+  </section>
+
+  <h2>이직일 하루 차이로 2,432원이 갈리는 이유</h2>
+  <p>구직급여 하한액(최저구직급여일액)은 <b>이직일 당시</b> 최저임금에 1일 소정근로시간과 80%를 곱해 정합니다(고용보험법 제45조 제4항·제46조). 2027년 최저임금은 시급 10,700원(고용노동부 고시 제2026-60호, 2026. 8. 5.)으로 2027년 1월 1일부터 적용됩니다.</p>
+  <table>
+    <thead><tr><th>구분 (1일 8시간)</th><th>2026년 이직</th><th>2027년 이직</th></tr></thead>
+    <tbody>
+      <tr><td>최저임금(시간급)</td><td>10,320원</td><td>10,700원</td></tr>
+      <tr><td>1일 최저기초일액</td><td>82,560원</td><td>85,600원</td></tr>
+      <tr><td>1일 하한액 (×80%)</td><td>66,048원</td><td><b>68,480원</b></td></tr>
+      <tr><td>1일 상한액 (현행 시행령)</td><td>68,100원</td><td>68,100원</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">기준은 신청일·자격상실일이 아니라 <b>이직일</b>입니다. 12월 31일까지 일하고 그만뒀다면 1월에 신청해도 2026년 기준(66,048원)이에요. 2027년 1월 1일은 신정 공휴일이라, 실제 마지막 근무일이 12월 31일이면 이직일은 2026년입니다.</p>
+
+  <h2>2027년은 상한(68,100원)보다 하한(68,480원)이 높습니다</h2>
+  <p>현행 고용보험법 시행령 제68조의 1일 상한액은 68,100원(기초일액 상한 113,500원의 60%)입니다. 2027년에는 하한액 68,480원이 상한액보다 380원 높아지는 역전이 생겨, 고용보험법 제46조 제2항에 따라 <b>하한액 68,480원</b>을 지급합니다. 고용노동부는 상한을 하한의 103% 수준으로 연동하는 시행령 개정안을 2026년 9월 22일 입법예고(공고 제2026-446호)했습니다. 공포되면 1일 상한은 약 70,568원이 됩니다. <b>2026년 12월 26일 기준 아직 공포 전</b>입니다.</p>
+
+  <h2>단시간 근로자 하한액 (1일 소정근로시간별)</h2>
+  <table>
+    <thead><tr><th>1일 소정근로</th><th>2026년 이직</th><th>2027년 이직</th><th>차이</th></tr></thead>
+    <tbody id="partTable"></tbody>
+  </table>
+  <p class="hint">1일 소정근로시간은 실제로 일한 시간이 아니라 근로계약서에 적힌 시간입니다. 주 단위로 정해져 있으면 고용보험법 시행규칙 제91조의2로 하루 기준을 환산합니다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>12월 31일 퇴사 후 1월에 신청하면 오른 금액(68,480원)을 받나요?</summary><p>아니요. 기준은 신청일이 아니라 이직일입니다. 12월 31일이 이직일이면 1월에 신청해도 2026년 기준 66,048원(8시간)이 적용됩니다.</p></details>
+  <details><summary>실업급여를 받는 중에 해가 바뀌면 금액이 바뀌나요?</summary><p>아니요. 수급자격을 인정받을 때 정해진 하루 금액이 남은 수급 기간까지 그대로 이어집니다.</p></details>
+  <details><summary>월급이 높으면 상한액을 받나요?</summary><p>구직급여는 원칙적으로 이직 전 3개월 평균임금으로 구한 기초일액의 60%입니다. 그 금액이 상한을 넘으면 상한까지 받습니다. 현행 시행령이면 2027년 1월 1일 이후 이직한 8시간 근무자는 평균임금과 관계없이 68,480원이고, 상한 연동 개정안이 공포되면 68,480~70,568원 구간이 생깁니다.</p></details>
+  <details><summary>어디서 신청하나요?</summary><p>고용24(work24.go.kr) 또는 거주지 관할 고용센터에서 수급자격을 신청합니다. 이직일 다음 날부터 12개월 안에 신청해야 합니다.</p></details>
+
+  <div class="src">
+    <p><b>출처</b> · 고용노동부 고시 제2026-60호(2026. 8. 5. 2027년 최저임금 10,700원) · 고용보험법 제45조·제46조 · 고용보험법 시행령 제68조(기초일액 상한 113,500원) · 고용노동부 공고 제2026-446호(2026. 9. 22. 입법예고) · 고용노동부·고용24 안내</p>
+    <p>이 페이지는 <b>1일 최저구직급여일액(하한액)</b>만 계산합니다. 내 평균임금으로 계산한 구직급여일액이 더 높으면 그 금액이 적용됩니다. 참고용 정보이며, 최종 금액은 고용24·고용노동부 안내로 확인하세요.</p>
+    <p>기준 확인일 2026-12-26</p>
+  </div>
+</main>
+
+<script>
+/* hits.sh counters — skip everything with ?nocheck=1 */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    if(q.get('nocheck') === '1') return;
+    var base = 'https://hits.sh/pageon-kr.github.io/unemployment2027';
+    var ch = (q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+    if(!ch){
+      var host = '';
+      try{ if(document.referrer) host = new URL(document.referrer).hostname.toLowerCase(); }catch(e){}
+      if(host.indexOf('kin.naver') > -1) ch = 'kin';
+      else if(host.indexOf('naver') > -1) ch = 'naver';
+      else if(host.indexOf('google') > -1) ch = 'google';
+      else if(host.indexOf('daum') > -1 || host.indexOf('kakao') > -1) ch = 'daum';
+      else if(host === location.hostname) ch = 'pageon';
+      else ch = 'direct';
+    }
+    function hit(u){ var i = new Image(); i.src = u; }
+    hit(base + '.svg');
+    hit(base + '/ch-' + ch + '.svg');
+    window.__hitCalc = function(){
+      try{
+        if(sessionStorage.getItem('unemp_calc_sent')) return;
+        sessionStorage.setItem('unemp_calc_sent', '1');
+      }catch(e){}
+      hit(base + '/calc.svg');
+    };
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var DATA = {
+    updated:'2026-12-26',
+    minWage:{y2026:10320, y2027:10700},
+    upper:{current:68100, currentBase:113500, amend:70568, amendBase:117614, amendStatus:'공포 전'},
+    hours:[8,7,6,5,4]
+  };
+  function won(n){return n.toLocaleString('ko-KR')+'원';}
+  function calc(year,h){return Math.round(DATA.minWage['y'+year]*h*0.8);}
+  var leave=document.getElementById('leave');
+  var hoursSel=document.getElementById('hours');
+  var result=document.getElementById('result');
+  var badge=document.getElementById('badge');
+  var lowerEl=document.getElementById('lower');
+  var formula=document.getElementById('formula');
+  var month=document.getElementById('month');
+  var upperNote=document.getElementById('upperNote');
+  var whyNote=document.getElementById('whyNote');
+
+  document.querySelectorAll('.quick button').forEach(function(b){
+    b.addEventListener('click',function(){leave.value=b.getAttribute('data-leave');render();});
+  });
+  leave.addEventListener('change',render);
+  hoursSel.addEventListener('change',render);
+
+  function update(){
+    if(!leave.value){result.classList.remove('on');return;}
+    var y = leave.value <= '2026-12-31' ? 2026 : 2027;
+    var h = parseInt(hoursSel.value,10);
+    var mw = DATA.minWage['y'+y];
+    var low = calc(y,h);
+    badge.textContent = y+'년 기준';
+    lowerEl.textContent = won(low);
+    formula.textContent = '최저임금 '+won(mw)+' × '+h+'시간 × 80% = 1일 하한액';
+    month.textContent = '30일 단순 환산 '+won(low*30)+' (월 보장액 아님 · 실제 지급일수는 가입기간·연령에 따라 120~270일)';
+    if(y===2027){
+      upperNote.textContent = '현행 상한액 '+won(DATA.upper.current)+'보다 하한액이 '+(low-DATA.upper.current).toLocaleString('ko-KR')+'원 높아(역전), 고용보험법 제46조 제2항에 따라 하한액 '+won(low)+'을 지급합니다. 상한 연동 시행령 개정안이 공포되면 1일 상한은 약 '+won(DATA.upper.amend)+'이 됩니다 (2026-12-26 현재 '+DATA.upper.amendStatus+').';
+      whyNote.textContent='이직일이 2027-01-01 이후라 2027년 최저임금 10,700원이 적용됩니다. 신청일이 아니라 이직일 기준이라는 점에 주의하세요.';
+    } else {
+      upperNote.textContent = '2026년 상한액은 '+won(DATA.upper.current)+'입니다. 평균임금으로 계산한 금액에 따라 '+won(low)+'~'+won(DATA.upper.current)+' 사이에서 정해집니다 (8시간 기준).';
+      whyNote.textContent='이직일이 2026-12-31 이전이라 2026년 최저임금 10,320원이 적용됩니다. 2027년 1월에 신청해도 기준은 이직일 그대로입니다.';
+    }
+  }
+  function render(){update();if(leave.value){result.classList.add('on');if(window.__hitCalc)window.__hitCalc();}}
+
+  var tb=document.getElementById('partTable');
+  DATA.hours.forEach(function(h){
+    var a=calc(2026,h), b=calc(2027,h);
+    var tr=document.createElement('tr');
+    if(h===8)tr.className='now';
+    tr.innerHTML='<td>'+h+'시간</td><td>'+won(a)+'</td><td>'+won(b)+'</td><td>+'+(b-a).toLocaleString('ko-KR')+'원</td>';
+    tb.appendChild(tr);
+  });
+  // 기본값: 2027년 기준을 먼저 보여준다 (D-6·1/1 시행 시점)
+  leave.value='2027-01-02';
+  render();
+})();
+</script>
+</body>
+</html>

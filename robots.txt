@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pageon-kr.github.io/unemployment2027/sitemap.xml
