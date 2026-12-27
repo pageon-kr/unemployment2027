@@ -58,6 +58,31 @@ details p{color:var(--sub);font-size:.93rem}
 .src a{color:inherit}
 footer{font-size:.8rem;color:var(--sub);margin-top:14px}
 @media(max-width:360px){.row{grid-template-columns:1fr}}
+/* seo-css:start */
+/* seo-guides + subpage additions (2026-12-27) */
+a{color:var(--accent)}
+.guides{display:grid;gap:10px;margin:10px 0 4px}
+.guide{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);min-height:48px}
+.guide:active{transform:scale(.995)}
+.guide-k{display:block;font-weight:800;font-size:1rem;line-height:1.35}
+.guide-d{display:block;color:var(--sub);font-size:.9rem;margin-top:3px;line-height:1.5}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;color:var(--sub);margin:0 0 10px}
+.crumb a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line)}
+.crumb span[aria-hidden]{color:var(--line)}
+.article p,.article li{font-size:.97rem}
+h3{font-size:1rem;margin:20px 0 6px}
+ol.plain,ul.plain{padding-left:20px;margin:8px 0}
+ol.plain li,ul.plain li{margin:6px 0}
+table.tight{font-size:.86rem}
+table.tight th,table.tight td{padding:7px 4px}
+table.tight thead th{font-size:.76rem}
+table.tight td:first-child,table.tight th:first-child{white-space:normal}
+table.tight.wrap td,table.tight.wrap th{white-space:normal;word-break:keep-all}
+.cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;font-size:1.02rem;border-radius:12px;padding:15px 14px;min-height:52px;margin:18px 0 6px;line-height:1.35}
+.cta:active{transform:scale(.995)}
+.cta-sub{text-align:center;margin-top:0}
+.meta{font-size:.82rem;color:var(--sub);margin:2px 0 14px}
+/* seo-css:end */
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://pageon-kr.github.io/unemployment2027/#app","name":"2027년 이직일 기준 실업급여 하한액 계산기","url":"https://pageon-kr.github.io/unemployment2027/","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"이직일이 2026년 12월 31일 이전인지 2027년 1월 1일 이후인지에 따라 구직급여 하한액이 66,048원과 68,480원으로 갈립니다. 이직일만 넣으면 바로 확인."},{"@type":"FAQPage","@id":"https://pageon-kr.github.io/unemployment2027/#faq","inLanguage":"ko-KR","mainEntity":[{"@type":"Question","name":"실업급여 상한액 70,568원은 언제부터 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"공포 전이라 확정이 아닙니다. 고용노동부가 2026년 9월 22일 입법예고한 고용보험법 시행령 일부개정령안(공고 제2026-446호)은 기초일액 상한을 '이직일 당시 최저임금 × 8시간 × 1,374/1,000'으로 바꿔 2027년 1일 상한을 약 70,568원으로 올리는 내용이고, 시행일은 2027년 1월 1일로 예고되어 있습니다(입법예고안 기준이고, 공포 전이라 확정이 아닙니다). 2026년 12월 26일 기준 아직 공포되지 않아 현행 시행령 제68조의 상한 68,100원이 그대로 적용됩니다. 공포되면 70,568원과 적용 시점(부칙)을 이 페이지에 반영합니다."}},{"@type":"Question","name":"12월 31일 이직과 1월 1일 이후 이직의 하한액은 얼마나 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이직일 기준입니다. 2026년 12월 31일 이직이면 2026년 최저임금 10,320원 × 8시간 × 80% = 66,048원, 2027년 1월 1일 이후 이직이면 2027년 최저임금 10,700원 × 8시간 × 80% = 68,480원으로 하루 2,432원 차이입니다. 두 금액 모두 상한이 아니라 하한액(최저구직급여일액)이고, 고용보험법 제45조 제4항이 이직일 당시 적용되던 최저임금을 쓰도록 정하고 있습니다. 신청일이 아니라 이직일이 기준입니다."}},{"@type":"Question","name":"12월 31일 퇴사 후 1월에 신청하면 오른 금액(68,480원)을 받나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 기준은 신청일이 아니라 이직일입니다. 12월 31일이 이직일이면 1월에 신청해도 2026년 기준 66,048원(8시간)이 적용됩니다."}},{"@type":"Question","name":"실업급여를 받는 중에 해가 바뀌면 금액이 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 수급자격을 인정받을 때 정해진 하루 금액이 남은 수급 기간까지 그대로 이어집니다."}},{"@type":"Question","name":"월급이 높으면 상한액을 받나요?","acceptedAnswer":{"@type":"Answer","text":"구직급여는 원칙적으로 이직 전 3개월 평균임금으로 구한 기초일액의 60%입니다. 그 금액이 상한을 넘으면 상한까지 받습니다. 현행 시행령이면 2027년 1월 1일 이후 이직한 8시간 근무자는 평균임금과 관계없이 68,480원이고, 상한 연동 개정안이 공포되면 68,480~70,568원 구간이 생깁니다."}},{"@type":"Question","name":"어디서 신청하나요?","acceptedAnswer":{"@type":"Answer","text":"고용24(work24.go.kr) 또는 거주지 관할 고용센터에서 수급자격을 신청합니다. 이직일 다음 날부터 12개월 안에 신청해야 합니다."}}]}]}</script>
 </head>
@@ -125,6 +150,23 @@ footer{font-size:.8rem;color:var(--sub);margin-top:14px}
   <details><summary>월급이 높으면 상한액을 받나요?</summary><p>구직급여는 원칙적으로 이직 전 3개월 평균임금으로 구한 기초일액의 60%입니다. 그 금액이 상한을 넘으면 상한까지 받습니다. 현행 시행령이면 2027년 1월 1일 이후 이직한 8시간 근무자는 평균임금과 관계없이 68,480원이고, 상한 연동 개정안이 공포되면 68,480~70,568원 구간이 생깁니다.</p></details>
   <details><summary>어디서 신청하나요?</summary><p>고용24(work24.go.kr) 또는 거주지 관할 고용센터에서 수급자격을 신청합니다. 이직일 다음 날부터 12개월 안에 신청해야 합니다.</p></details>
 
+<!-- seo-guides:start -->
+  <h2>상황별 실업급여 가이드</h2>
+  <div class="guides">
+    <a class="guide" href="dec-vs-jan/">
+      <span class="guide-k">2026년 12월 31일 vs 2027년 1월 1일 퇴사 차이</span>
+      <span class="guide-d">이직일 하루 차이로 하한액이 66,048원과 68,480원으로 갈리는 이유와 수급일수별 차이</span>
+    </a>
+    <a class="guide" href="contract-end/">
+      <span class="guide-k">계약만료 퇴사 실업급여 조건·수급기간</span>
+      <span class="guide-d">비자발적 이직 인정, 180일 요건, 수급기간 12개월과 소정급여일수 120~270일</span>
+    </a>
+    <a class="guide" href="part-time/">
+      <span class="guide-k">단시간·알바·주 5일 미만 하한액</span>
+      <span class="guide-d">1일 소정근로시간별 하한액(4~8시간)과 주 단위 계약의 하루 기준 환산</span>
+    </a>
+  </div>
+  <!-- seo-guides:end -->
   <div class="src">
     <p><b>출처</b> · 고용노동부 고시 제2026-60호(2026. 8. 5. 2027년 최저임금 10,700원) · 고용보험법 제45조·제46조 · 고용보험법 시행령 제68조(기초일액 상한 113,500원) · 고용노동부 공고 제2026-446호(2026. 9. 22. 입법예고) · 고용노동부·고용24 안내</p>
     <p>이 페이지는 <b>1일 최저구직급여일액(하한액)</b>만 계산합니다. 내 평균임금으로 계산한 구직급여일액이 더 높으면 그 금액이 적용됩니다. 참고용 정보이며, 최종 금액은 고용24·고용노동부 안내로 확인하세요.</p>
